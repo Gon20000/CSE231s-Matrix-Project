@@ -1,0 +1,15 @@
+# Compiled binaries
+matrix
+matrix.exe
+build_tests/
+*.o
+*.exe
+*.out
+
+# Generated test report
+tests/test_results.md
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+project.pdf

@@ -1,0 +1,19 @@
+BasedOnStyle: Google
+Language: Cpp
+Standard: c++20
+
+UseTab: ForIndentation
+IndentWidth: 4
+TabWidth: 4
+AccessModifierOffset: -4
+
+ColumnLimit: 120
+PointerAlignment: Left
+
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+
+# Safer middle ground than Never: keeps separate #include blocks intact
+SortIncludes: CaseSensitive
+IncludeBlocks: Preserve

@@ -1,0 +1,29 @@
+name: C++20 Matrix CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build main application
+        run: g++ -std=c++20 -Wall -Wextra src/*.cpp -o matrix
+
+      - name: Build and run all unit tests
+        run: |
+          mkdir -p build_tests
+          for test_src in tests/test_*.cpp; do
+            name=$(basename "$test_src" .cpp)
+            echo "=== Building $name ==="
+            g++ -std=c++20 -Wall -Wextra "$test_src" src/matrix_*.cpp -o "build_tests/$name"
+            echo "=== Running $name ==="
+            "./build_tests/$name"
+          done
