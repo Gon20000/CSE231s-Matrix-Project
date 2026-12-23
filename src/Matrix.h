@@ -2,6 +2,7 @@
 
 #include <complex>
 #include <cstddef>
+#include <iostream>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -84,6 +85,7 @@ public:
 
 	// matrix_io.cpp
 	std::string toString() const;
+	void beautyPrint(std::ostream& out = std::cout) const;
 };
 
 Complex parseComplex(const std::string& token);
