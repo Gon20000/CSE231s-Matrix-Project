@@ -8,53 +8,53 @@ Matrix Matrix::inverse() const {
 	}
 
 	// Making the Identity matrix
-	Matrix RightMat = Matrix::identity(rows_);
+	Matrix rightMat = Matrix::identity(rows_);
 
-	Matrix LeftMat = *this;
+	Matrix leftMat = *this;
 
 	// Assignment and Check for singularity
 
 	for (int i = 0; i < cols_; i++) {
-		int maxrow = i;
+		int maxRow = i;
 
 		for (int j = i + 1; j < rows_; j++) {
-			if (std::abs(LeftMat.at(j, i)) > std::abs(LeftMat.at(maxrow, i))) {
-				maxrow = j;
+			if (std::abs(leftMat.at(j, i)) > std::abs(leftMat.at(maxRow, i))) {
+				maxRow = j;
 			}
 		}
 
 		// Check if the pivot is too small or not finite
 
-		double magcheck = std::abs(LeftMat.at(maxrow, i));
+		double magCheck = std::abs(leftMat.at(maxRow, i));
 
-		if (magcheck < PIVOT_EPS || !std::isfinite(magcheck)) {
+		if (magCheck < PIVOT_EPS || !std::isfinite(magCheck)) {
 			throw std::runtime_error("Matrix is singular or has a non-finite pivot.");
 		}
 
 		// Swap the max row with the current row
 
-		LeftMat.swapRows(maxrow, i);
-		RightMat.swapRows(maxrow, i);
+		leftMat.swapRows(maxRow, i);
+		rightMat.swapRows(maxRow, i);
 
-		Complex invPivot = Complex(1.0, 0.0) / LeftMat.at(i, i);
-		LeftMat.scaleRow(i, invPivot);
-		RightMat.scaleRow(i, invPivot);
+		Complex invPivot = Complex(1.0, 0.0) / leftMat.at(i, i);
+		leftMat.scaleRow(i, invPivot);
+		rightMat.scaleRow(i, invPivot);
 
-		for (int row = 0; row < rows_; row++)
+		for (int row = 0; row < rows_; row++) {
 			if (row != i) {
-				Complex factor = -LeftMat.at(row, i);
-				LeftMat.addScaledRow(row, i, factor);
-				RightMat.addScaledRow(row, i, factor);
+				Complex factor = -leftMat.at(row, i);
+				leftMat.addScaledRow(row, i, factor);
+				rightMat.addScaledRow(row, i, factor);
 			}
+		}
 	}
-	return RightMat;
+	return rightMat;
 }
 
 Matrix Matrix::operator/(const Matrix& rhs) const {
 	if (!rhs.isSquare() || !canMultiply(rhs)) {
-		throw std::invalid_argument(
-		    "Division requires a square right-hand matrix and compatible dimensions.");
+		throw std::invalid_argument("Division requires a square right-hand matrix and compatible dimensions.");
 	}
 
-	return operator*(rhs.inverse());
+	return (*this) * rhs.inverse();
 }

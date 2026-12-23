@@ -52,6 +52,14 @@ int main() {
 	expectedComplexScalarInverse[0][0] = Complex(2.0 / 13.0, -3.0 / 13.0);
 	EXPECT_TRUE(complexScalar.inverse().isApproxEqual(expectedComplexScalarInverse));
 
+	// Non-diagonal complex 2x2 inverse check.
+	Matrix complexFull(2, 2);
+	complexFull[0][0] = Complex(1.0, 1.0);
+	complexFull[0][1] = Complex(2.0, -1.0);
+	complexFull[1][0] = Complex(0.0, 3.0);
+	complexFull[1][1] = Complex(1.0, -2.0);
+	EXPECT_TRUE((complexFull * complexFull.inverse()).isApproxEqual(Matrix::identity(2)));
+
 	// Rectangular left-hand matrices can be divided by a compatible square matrix.
 	Matrix rectangular(2, 3);
 	rectangular[0][0] = 1;
@@ -62,6 +70,16 @@ int main() {
 	rectangular[1][2] = 6;
 	const Matrix identity3 = Matrix::identity(3);
 	EXPECT_TRUE((rectangular / identity3).isApproxEqual(rectangular));
+
+	// Non-identity rectangular division verifies rhs is inverted.
+	Matrix divisor3(3, 3);
+	divisor3[0][0] = 2;
+	divisor3[0][1] = 1;
+	divisor3[1][1] = 3;
+	divisor3[1][2] = 1;
+	divisor3[2][0] = 1;
+	divisor3[2][2] = 4;
+	EXPECT_TRUE(((rectangular / divisor3) * divisor3).isApproxEqual(rectangular));
 
 	// Invalid shapes and singular matrices throw.
 	Matrix nonsquare(2, 3);
