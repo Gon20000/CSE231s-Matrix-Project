@@ -201,3 +201,33 @@ std::string Matrix::toString() const {
 	}
 	return res + ']';
 }
+
+void Matrix::beautyPrint(std::ostream& out) const {
+	std::vector<std::string> cells{};
+	cells.reserve(static_cast<std::size_t>(rows_) * static_cast<std::size_t>(cols_));
+	std::vector<std::size_t> colWidths(static_cast<std::size_t>(cols_), 0);
+
+	for (int r{0}; r < rows_; ++r) {
+		for (int c{0}; c < cols_; ++c) {
+			std::string s{formatComplex((*this)[r][c])};
+			std::size_t colIdx{static_cast<std::size_t>(c)};
+			if (s.size() > colWidths[colIdx]) {
+				colWidths[colIdx] = s.size();
+			}
+			cells.push_back(std::move(s));
+		}
+	}
+
+	for (int r{0}; r < rows_; ++r) {
+		out << "[ ";
+		for (int c{0}; c < cols_; ++c) {
+			std::size_t idx{static_cast<std::size_t>(r) * static_cast<std::size_t>(cols_) +
+			                static_cast<std::size_t>(c)};
+			out << std::setw(static_cast<int>(colWidths[static_cast<std::size_t>(c)])) << cells[idx];
+			if (c != cols_ - 1) {
+				out << "  ";
+			}
+		}
+		out << " ]\n";
+	}
+}

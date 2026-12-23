@@ -2,6 +2,7 @@
 #include "test_utils.h"
 
 #include <cmath>
+#include <sstream>
 #include <stdexcept>
 
 int main() {
@@ -50,6 +51,10 @@ int main() {
 
 	Matrix c = Matrix::fromString("[i 2-3i;0.01 -1.5i]");
 	EXPECT_EQ(c.toString(), std::string("[i 2-3i;0.01 -1.5i]"));
+
+	std::ostringstream oss{};
+	c.beautyPrint(oss);
+	EXPECT_EQ(oss.str(), std::string("[    i   2-3i ]\n[ 0.01  -1.5i ]\n"));
 
 	EXPECT_THROW(Matrix::fromString("[1 -2.5 10;4 5.2]"), std::invalid_argument);
 	EXPECT_THROW(Matrix::fromString("[]"), std::invalid_argument);
