@@ -78,5 +78,12 @@ int main() {
 	EXPECT_THROW(a.power(0), std::invalid_argument);
 	EXPECT_THROW(a.power(-1), std::invalid_argument);
 
+	// Overflow throws std::runtime_error
+	Matrix huge(2, 2);
+	huge[0][0] = 1e200;
+	huge[1][1] = 1e200;
+	EXPECT_THROW(huge * huge, std::runtime_error);
+	EXPECT_THROW(huge.power(2), std::runtime_error);
+
 	return testSummary("test_mul_pow");
 }

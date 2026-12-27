@@ -1,13 +1,7 @@
 #include "Matrix.h"
 
-#include <stdexcept>
-
 #include <cmath>
-#include <complex>
-// TODO (Mul/Pow Owner):
-// - operator*: Check canMultiply(rhs), compute standard O(n^3) matrix product, check std::isfinite.
-// - power(exp): Check isSquare() and exp >= 1, compute A^exp using O(n^3 log k) binary exponentiation
-//   starting from Matrix::identity(rows_).
+#include <stdexcept>
 
 // multiplication operation implementation
 Matrix Matrix::operator*(const Matrix& rhs) const {
@@ -23,7 +17,7 @@ Matrix Matrix::operator*(const Matrix& rhs) const {
 
 	for (int i = 0; i < lhsRows; ++i) {
 		for (int j = 0; j < rhsCols; ++j) {
-			std::complex<double> sum(0.0, 0.0);
+			Complex sum(0.0, 0.0);
 			for (int k = 0; k < lhsCols; ++k) {
 				sum += (*this)[i][k] * rhs[k][j];
 			}

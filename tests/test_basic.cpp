@@ -78,9 +78,15 @@ int main() {
 	Matrix originalRhs = m2;
 	Matrix viaOperator = m1 + m2;
 	Matrix viaOperatorDiff = m1 - m2;
+	Matrix expOperatorDiff(2, 2);
+	expOperatorDiff[0][0] = Complex(-2, 4);
+	expOperatorDiff[0][1] = Complex(-6.7, 0);
+	expOperatorDiff[1][0] = Complex(5, -2);
+	expOperatorDiff[1][1] = Complex(5.25, 6);
 	EXPECT_TRUE(m1.isApproxEqual(originalLhs));
 	EXPECT_TRUE(m2.isApproxEqual(originalRhs));
 	EXPECT_TRUE(viaOperator.isApproxEqual(expSum));
+	EXPECT_TRUE(viaOperatorDiff.isApproxEqual(expOperatorDiff));
 
 	// An infinity or NaN in the result must be rejected for both operators.
 	Matrix finite(1, 1);

@@ -1,12 +1,7 @@
-#include <stdexcept>
-
 #include "Matrix.h"
 
-// TODO (Basic Ops Owner):
-// - operator+=: Check sameSize(rhs), add element-wise, check std::isfinite on results.
-// - operator-=: Check sameSize(rhs), subtract element-wise, check std::isfinite on results.
-// - operator+: Copy *this, apply += rhs, return copy.
-// - operator-: Copy *this, apply -= rhs, return copy.
+#include <cmath>
+#include <stdexcept>
 
 Matrix& Matrix::operator+=(const Matrix& rhs) {
 	if (!sameSize(rhs)) {
