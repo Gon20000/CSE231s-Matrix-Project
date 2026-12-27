@@ -83,10 +83,23 @@ int main() {
 	tinyPivot[1][1] = 1.0;
 	EXPECT_TRUE(std::abs(tinyPivot.determinant()) < PIVOT_EPS);
 
-	// Non-finite matrix data should not produce a non-finite determinant.
+	// Non-finite matrix data throws std::runtime_error.
 	Matrix nonFinite(2, 2);
 	nonFinite[0][0] = std::numeric_limits<double>::infinity();
-	EXPECT_TRUE(std::abs(nonFinite.determinant()) < PIVOT_EPS);
+	EXPECT_THROW(nonFinite.determinant(), std::runtime_error);
+
+	// NaN in a lower row must be caught during pivot search.
+	Matrix nanLower(2, 2);
+	nanLower[0][0] = 1.0;
+	nanLower[1][0] = std::numeric_limits<double>::quiet_NaN();
+	nanLower[1][1] = 1.0;
+	EXPECT_THROW(nanLower.determinant(), std::runtime_error);
+
+	// Finite entries whose determinant overflows must throw std::runtime_error.
+	Matrix overflowDet(2, 2);
+	overflowDet[0][0] = 1e200;
+	overflowDet[1][1] = 1e200;
+	EXPECT_THROW(overflowDet.determinant(), std::runtime_error);
 
 	// Non-square throws
 	Matrix rect(2, 3);
