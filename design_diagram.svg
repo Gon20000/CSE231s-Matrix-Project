@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1460" width="2000" height="1460">
+<rect width="2000" height="1460" fill="#FFFFFF"/>
+<rect x="20" y="16" width="1960" height="1428" rx="18" fill="none" stroke="#E2E8F0" stroke-width="2.5"/>
+<text x="1000" y="68" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="34" font-weight="bold" fill="#1F4E79" xml:space="preserve">Program Design Diagram — C++20 Matrix Calculator</text>
+<text x="1000" y="106" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#64748B" xml:space="preserve">CSE231s Computer Programming  •  Architecture, Signatures, Data Members &amp; Module Relationships</text>
+<line x1="90" y1="126" x2="1910" y2="126" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="525" y="155" width="960" height="262" rx="14" fill="#E2E8F0"/>
+<rect x="520" y="150" width="960" height="262" rx="14" fill="#FFFFFF" stroke="#12304D" stroke-width="2.5"/>
+<path d="M534,150 H1466 Q1480,150 1480,164 V196 H520 V164 Q520,150 534,150 Z" fill="#1F4E79" stroke="#12304D" stroke-width="2.5"/>
+<text x="1000.0" y="174.0" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#FFFFFF">main()  —  src/main.cpp</text>
+<text x="556" y="224" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#1E293B" xml:space="preserve">1. firstLine = readCleanLine()                   // CRLF-safe std::getline</text>
+<text x="556" y="246" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#1E293B" xml:space="preserve">2. A = Matrix::fromString(firstLine)             // parse &amp; validate 1..100</text>
+<text x="556" y="268" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#1E293B" xml:space="preserve">3. opLine = readCleanLine()                      // exact single character</text>
+<text x="556" y="290" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#1E293B" xml:space="preserve">4. switch (op):  +  -  *  ^  T  D  I  /</text>
+<text x="556" y="312" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#1E293B" xml:space="preserve">      • + - * / : read B, check sameSize / canMultiply / isSquare(B)</text>
+<text x="556" y="334" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#1E293B" xml:space="preserve">      • ^       : check isSquare(A), exp = parsePositiveInt(readCleanLine())</text>
+<text x="556" y="356" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#1E293B" xml:space="preserve">      • T D I   : check isSquare(A) for D/I, call Matrix operation</text>
+<text x="556" y="378" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#1E293B" xml:space="preserve">5. Print result.toString()  (or formatComplex(det) for D) — no extra text</text>
+<text x="556" y="400" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#1E293B" xml:space="preserve">6. catch (const std::exception&amp;): print exact "ERROR" and exit 0</text>
+<rect x="67" y="493" width="676" height="468" rx="14" fill="#E2E8F0"/>
+<rect x="62" y="488" width="676" height="468" rx="14" fill="#FFFFFF" stroke="#1E5180" stroke-width="2.5"/>
+<path d="M76,488 H724 Q738,488 738,502 V534 H62 V502 Q62,488 76,488 Z" fill="#2E75B6" stroke="#1E5180" stroke-width="2.5"/>
+<text x="400.0" y="512.0" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="23" font-weight="bold" fill="#FFFFFF">Free Functions</text>
+<text x="92" y="562" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#1E5180" xml:space="preserve">main.cpp  (anonymous namespace — internal)</text>
+<text x="98" y="588" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">readCleanLine()                  : std::string</text>
+<text x="98" y="612" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">parsePositiveInt(const string&amp;)  : int</text>
+<line x1="92" y1="644" x2="708" y2="644" stroke="#CBD5E1" stroke-width="2"/>
+<text x="92" y="668" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#1E5180" xml:space="preserve">matrix_io.cpp  (public — declared in Matrix.h)</text>
+<text x="98" y="694" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">parseComplex(const string&amp; tok)  : Complex</text>
+<text x="98" y="718" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">formatDouble(double val)         : std::string</text>
+<text x="98" y="742" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">formatComplex(Complex val)       : std::string</text>
+<line x1="92" y1="774" x2="708" y2="774" stroke="#CBD5E1" stroke-width="2"/>
+<text x="92" y="798" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="bold" fill="#1E5180" xml:space="preserve">matrix_io.cpp  (anonymous namespace — internal)</text>
+<text x="98" y="824" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">fixImag(const string&amp; imagPart)  : std::string</text>
+<text x="98" y="848" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">parseFiniteDouble(string, char*) : double</text>
+<rect x="92" y="886" width="616" height="48" rx="9" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5"/>
+<text x="400" y="916" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#1E5180" xml:space="preserve">parseComplex() uses 3 static const std::regex patterns (single token)</text>
+<rect x="67" y="1001" width="676" height="178" rx="14" fill="#E2E8F0"/>
+<rect x="62" y="996" width="676" height="178" rx="14" fill="#F8FAFC" stroke="#334155" stroke-width="2.5"/>
+<path d="M76,996 H724 Q738,996 738,1010 V1038 H62 V1010 Q62,996 76,996 Z" fill="#475569" stroke="#334155" stroke-width="2.5"/>
+<text x="400.0" y="1018.0" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#FFFFFF">Constants &amp; Type Alias  —  src/Matrix.h</text>
+<text x="96" y="1068" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">using Complex = std::complex&lt;double&gt;;</text>
+<text x="96" y="1091" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">constexpr int    MAX_DIM         = 100;</text>
+<text x="96" y="1114" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">constexpr double PIVOT_EPS       = 1e-9;</text>
+<text x="96" y="1137" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">constexpr double PRINT_EPS       = 1e-6;</text>
+<text x="96" y="1160" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">constexpr int    PRINT_PRECISION = 4;</text>
+<rect x="971" y="493" width="972" height="666" rx="14" fill="#E2E8F0"/>
+<rect x="966" y="488" width="972" height="666" rx="14" fill="#FFFFFF" stroke="#33541E" stroke-width="2.5"/>
+<path d="M980,488 H1924 Q1938,488 1938,502 V534 H966 V502 Q966,488 980,488 Z" fill="#4F7F30" stroke="#33541E" stroke-width="2.5"/>
+<text x="1452.0" y="512.0" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF">class Matrix  —  src/Matrix.h  (split across src/matrix_*.cpp)</text>
+<text x="998" y="562" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#33541E" xml:space="preserve">PRIVATE  (data members &amp; elementary row helpers)</text>
+<text x="1002" y="588" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">- rows_ : int</text>
+<text x="1908" y="588" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">Matrix.h</text>
+<text x="1002" y="612" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">- cols_ : int</text>
+<text x="1908" y="612" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">Matrix.h</text>
+<text x="1002" y="636" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">- data_ : std::vector&lt;Complex&gt;</text>
+<text x="1908" y="636" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">Matrix.h</text>
+<text x="1002" y="660" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">- swapRows(int r1, int r2) : void</text>
+<text x="1908" y="660" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">matrix_core.cpp</text>
+<text x="1002" y="684" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">- scaleRow(int r, Complex factor) : void</text>
+<text x="1908" y="684" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">matrix_core.cpp</text>
+<text x="1002" y="708" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">- addScaledRow(int target, int src, Complex f) : void</text>
+<text x="1908" y="708" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">matrix_core.cpp</text>
+<line x1="992" y1="740" x2="1912" y2="740" stroke="#33541E" stroke-width="2"/>
+<text x="998" y="764" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#33541E" xml:space="preserve">PUBLIC  (constructors, accessors, operations &amp; I/O)</text>
+<text x="1002" y="790" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">+ Matrix(int rows, int cols, Complex init = 0)</text>
+<text x="1908" y="790" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">matrix_core.cpp</text>
+<text x="1002" y="814" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">+ static identity(int n) : Matrix</text>
+<text x="1908" y="814" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">matrix_core.cpp</text>
+<text x="1002" y="838" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">+ static fromString(const string&amp; s) : Matrix</text>
+<text x="1908" y="838" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">matrix_io.cpp</text>
+<text x="1002" y="862" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">+ getRows() : int    |    getCols() : int</text>
+<text x="1908" y="862" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">Matrix.h</text>
+<text x="1002" y="886" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">+ operator[](int r) : Complex* / const Complex*</text>
+<text x="1908" y="886" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">Matrix.h</text>
+<text x="1002" y="910" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">+ at(int r, int c) : Complex&amp; / const Complex&amp;</text>
+<text x="1908" y="910" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">Matrix.h</text>
+<text x="1002" y="934" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">+ isSquare() / sameSize(M) / canMultiply(M) : bool</text>
+<text x="1908" y="934" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">Matrix.h</text>
+<text x="1002" y="958" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">+ isApproxEqual(const Matrix&amp; o, double tol) : bool</text>
+<text x="1908" y="958" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">matrix_core.cpp</text>
+<text x="1002" y="982" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">+ operator+=(const Matrix&amp;) / operator-=(const Matrix&amp;) : Matrix&amp;</text>
+<text x="1908" y="982" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">matrix_basic.cpp</text>
+<text x="1002" y="1006" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">+ operator+(const Matrix&amp;) / operator-(const Matrix&amp;) : Matrix</text>
+<text x="1908" y="1006" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">matrix_basic.cpp</text>
+<text x="1002" y="1030" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">+ transpose() : Matrix</text>
+<text x="1908" y="1030" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">matrix_transpose.cpp</text>
+<text x="1002" y="1054" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">+ operator*(const Matrix&amp;) / power(int exp) : Matrix</text>
+<text x="1908" y="1054" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">matrix_mul_pow.cpp</text>
+<text x="1002" y="1078" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">+ determinant() : Complex</text>
+<text x="1908" y="1078" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">matrix_det.cpp</text>
+<text x="1002" y="1102" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">+ inverse() / operator/(const Matrix&amp;) : Matrix</text>
+<text x="1908" y="1102" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">matrix_inv_div.cpp</text>
+<text x="1002" y="1126" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">+ toString() : std::string</text>
+<text x="1908" y="1126" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">matrix_io.cpp</text>
+<text x="1002" y="1150" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="15.5" font-weight="normal" fill="#0F172A" xml:space="preserve">+ beautyPrint(std::ostream&amp; out = std::cout) : void</text>
+<text x="1908" y="1150" text-anchor="end" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#64748B" xml:space="preserve">matrix_io.cpp</text>
+<rect x="67" y="1223" width="676" height="194" rx="14" fill="#E2E8F0"/>
+<rect x="62" y="1218" width="676" height="194" rx="14" fill="#FFFFFF" stroke="#334155" stroke-width="2.5"/>
+<path d="M76,1218 H724 Q738,1218 738,1232 V1260 H62 V1232 Q62,1218 76,1218 Z" fill="#475569" stroke="#334155" stroke-width="2.5"/>
+<text x="400.0" y="1240.0" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF">Legend</text>
+<rect x="92" y="1280" width="30" height="24" rx="5" fill="#1F4E79"/>
+<text x="134" y="1297" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">main program (entry &amp; dispatch)</text>
+<rect x="92" y="1324" width="30" height="24" rx="5" fill="#2E75B6"/>
+<text x="134" y="1341" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">free functions (I/O &amp; CLI helpers)</text>
+<rect x="418" y="1280" width="30" height="24" rx="5" fill="#4F7F30"/>
+<text x="460" y="1297" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">class Matrix (- private, + public)</text>
+<rect x="418" y="1324" width="30" height="24" rx="5" fill="#A67C00"/>
+<text x="460" y="1341" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">standalone unit test mains</text>
+<polyline points="92,1380 144,1380" fill="none" stroke="#334155" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="144,1380 132.0,1372.8 132.0,1387.2" fill="#334155"/>
+<text x="156" y="1385" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#64748B" xml:space="preserve">calls / creates / tests</text>
+<polyline points="418,1380 470,1380" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="10,7"/>
+<polygon points="470,1380 458.0,1372.8 458.0,1387.2" fill="#475569"/>
+<text x="482" y="1385" text-anchor="start" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#64748B" xml:space="preserve">uses constants</text>
+<rect x="971" y="1223" width="972" height="194" rx="14" fill="#E2E8F0"/>
+<rect x="966" y="1218" width="972" height="194" rx="14" fill="#FFFFFF" stroke="#755700" stroke-width="2.5"/>
+<path d="M980,1218 H1924 Q1938,1218 1938,1232 V1260 H966 V1232 Q966,1218 980,1218 Z" fill="#A67C00" stroke="#755700" stroke-width="2.5"/>
+<text x="1452.0" y="1240.0" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#FFFFFF">Standalone Unit Tests  (tests/test_*.cpp  +  tests/test_utils.h)</text>
+<text x="998" y="1288" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">• test_io.cpp         (39 checks — PASS)</text>
+<text x="1474" y="1288" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">• test_mul_pow.cpp    (15 checks — PASS)</text>
+<text x="998" y="1318" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">• test_basic.cpp      (21 checks — PASS)</text>
+<text x="1474" y="1318" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">• test_det.cpp        (14 checks — PASS)</text>
+<text x="998" y="1348" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">• test_transpose.cpp  (38 checks — PASS)</text>
+<text x="1474" y="1348" text-anchor="start" font-family="DejaVu Sans Mono, Consolas, Courier New, monospace" font-size="16" font-weight="normal" fill="#0F172A" xml:space="preserve">• test_inv_div.cpp    (18 checks — PASS)</text>
+<rect x="998" y="1364" width="908" height="34" rx="8" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+<text x="1452" y="1386" text-anchor="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="14" font-weight="normal" fill="#755700" xml:space="preserve">Total: 145 / 145 unit checks  +  8 / 8 integration cases (tests/run_tests.py)  —  g++ -std=c++20 -Wall -Wextra (0 warnings)</text>
+<polyline points="700,412 700,450 400,450 400,486" fill="none" stroke="#1F4E79" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="400,486 392.8,474.0 407.2,474.0" fill="#1F4E79"/>
+<rect x="517.0" y="435.5" width="66.0" height="29.0" rx="10" fill="#EFF6FF" stroke="#2E75B6" stroke-width="2"/>
+<text x="550" y="451" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1E5180">calls</text>
+<polyline points="1300,412 1300,450 1452,450 1452,486" fill="none" stroke="#1F4E79" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1452,486 1444.8,474.0 1459.2,474.0" fill="#1F4E79"/>
+<rect x="1305.2" y="435.5" width="141.6" height="29.0" rx="10" fill="#F0FDF4" stroke="#4F7F30" stroke-width="2"/>
+<text x="1376" y="451" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#33541E">creates / uses</text>
+<polyline points="966,680 740,680" fill="none" stroke="#33541E" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="740,680 752.0,672.8 752.0,687.2" fill="#33541E"/>
+<rect x="764.4" y="666.2" width="175.2" height="27.5" rx="10" fill="#FFFFFF" stroke="#4F7F30" stroke-width="2"/>
+<text x="852" y="681" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#33541E">calls parse / format</text>
+<polyline points="966,1068 740,1068" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="10,7"/>
+<polygon points="740,1068 752.0,1060.8 752.0,1075.2" fill="#475569"/>
+<rect x="787.1" y="1054.2" width="129.8" height="27.5" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+<text x="852" y="1069" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#475569">uses constants</text>
+<line x1="774" y1="1056" x2="774" y2="1080" stroke="#FFFFFF" stroke-width="12"/>
+<polyline points="1046,1218 1046,1188 774,1188 774,835 740,835" fill="none" stroke="#755700" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="740,835 752.0,827.8 752.0,842.2" fill="#755700"/>
+<rect x="792.2" y="1174.2" width="235.7" height="27.5" rx="10" fill="#FFFBEB" stroke="#A67C00" stroke-width="2"/>
+<text x="910" y="1189" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#755700">tests parseComplex / format*</text>
+<polyline points="1452,1218 1452,1156" fill="none" stroke="#755700" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="1452,1156 1444.8,1168.0 1459.2,1168.0" fill="#755700"/>
+<rect x="1421.1" y="1172.2" width="61.8" height="27.5" rx="10" fill="#FFFBEB" stroke="#A67C00" stroke-width="2"/>
+<text x="1452" y="1187" text-anchor="middle" dominant-baseline="middle" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="13.5" font-weight="bold" fill="#755700">tests</text>
+</svg>
